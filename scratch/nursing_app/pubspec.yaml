@@ -1,0 +1,50 @@
+name: nursing_app
+description: Aplicación completa de enfermería con libros médicos, calculadoras, fármacos y escalas de valoración.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+
+  # Estado y dependencias
+  provider: ^6.1.1
+
+  # Base de datos local
+  sqflite: ^2.3.0
+  path_provider: ^2.1.1
+  path: ^1.8.0
+
+  # Almacenamiento seguro
+  flutter_secure_storage: ^9.0.0
+  shared_preferences: ^2.2.2
+
+  # Utilidades
+  intl: ^0.19.0
+  uuid: ^4.3.3
+  syncfusion_flutter_pdfviewer: ^31.2.12
+  crypto: ^3.0.3
+
+  # PDF (opcional para exportar)
+  pdf: ^3.10.7
+  printing: ^5.12.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/
+    - assets/pdfs/
+    - assets/images/

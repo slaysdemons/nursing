@@ -1,0 +1,56 @@
+# Implementation Plan - Fix Calculators & Enhance UI
+
+## Goal Description
+Fix `NoSuchMethodError` in calculators, add images to Insulin and Capurro sections, and complete the Profile screen implementation.
+
+## User Review Required
+> [!IMPORTANT]
+> I will use the uploaded images for Capurro/Insulin. Please confirm which image corresponds to which section if specific mapping is needed. For now, I will place them in `assets/images` and map them as best as possible.
+
+## Proposed Changes
+
+### Calculators
+#### [MODIFY] [other_calculators.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/calculators/other_calculators.dart)
+- Remove `.toStringAsFixed()` calls in [_BMICalculatorScreenState](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/calculators/other_calculators.dart#349-404), [_MAPCalculatorScreenState](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/calculators/other_calculators.dart#413-467), and [_InsensibleLossCalculatorScreenState](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/calculators/other_calculators.dart#477-557) as the service already returns formatted strings.
+
+### Insulin
+#### [MODIFY] [medical_data.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/data/medical_data.dart)
+- Add `image` field to `insulin` data list.
+
+#### [MODIFY] [drugs_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/drugs/drugs_screen.dart)
+- Update `InsulinTab` to display images from the data.
+
+### Capurro Scale
+#### [MODIFY] [capurro_scale_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/scales/pediatric/capurro_scale_screen.dart)
+- Add image support to the Capurro scale UI for each criteria (Ear, Gland, Nipple, Skin, Plantar).
+
+### Profile
+#### [MODIFY] [main_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/main_screen.dart)
+- Implement navigation for "Historial de Cálculos", "Resultados Guardados", and "Configuración".
+- Create placeholder screens or connect to existing ones if available.
+
+### Assets
+#### [NEW] Assets
+- Move uploaded images to `assets/images/`.
+- Update `pubspec.yaml` if necessary (it should already include `assets/`).
+
+## Verification Plan
+
+### Automated Tests
+- Run `flutter test` if available (currently no specific tests for these screens).
+
+### Manual Verification
+1.  **Calculators:**
+    - Open BMI, MAP, and Insensible Loss calculators.
+    - Enter valid values and click "Calcular".
+    - Verify no crash occurs and results are displayed correctly.
+2.  **Insulin:**
+    - Navigate to "Fármacos" -> "Insulina".
+    - Verify images are displayed for insulin types.
+3.  **Capurro:**
+    - Navigate to "Escalas" -> "Pediatría" -> "Capurro".
+    - Verify images are displayed for each criteria.
+4.  **Profile:**
+    - Navigate to "Perfil".
+    - Click on "Historial", "Resultados", "Configuración".
+    - Verify navigation works (even if to placeholder screens).

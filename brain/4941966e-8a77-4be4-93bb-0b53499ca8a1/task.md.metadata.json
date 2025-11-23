@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Lista de tareas para la integración de libros NANDA, NOC y NIC utilizando archivos JSON locales.",
+  "updatedAt": "2025-11-21T15:33:43.653199Z",
+  "version": "1"
+}

@@ -1,0 +1,34 @@
+# Book Integration Plan (Option B)
+
+## Goal Description
+Integrate NANDA, NOC, and NIC nursing books into the application by loading data from local JSON assets and displaying them in a searchable UI.
+
+## Proposed Changes
+
+### Models
+#### [NEW] [nanda_model.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/models/nanda_model.dart)
+- Define `NandaDomain`, `NandaClass`, `NandaDiagnosis` classes matching the JSON structure.
+
+#### [NEW] [noc_model.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/models/noc_model.dart)
+- Define `NocResult` class.
+
+#### [NEW] [nic_model.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/models/nic_model.dart)
+- Define `NicIntervention` class.
+
+### Services
+#### [NEW] [books_service.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/services/books_service.dart)
+- Service to load and parse JSON files from `assets/data/`.
+- Methods: `getNandaDiagnoses()`, `getNocResults()`, `getNicInterventions()`.
+
+### UI
+#### [MODIFY] [books_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/books_screen.dart)
+- Implement `DefaultTabController` with 3 tabs: NANDA, NOC, NIC.
+- Use `FutureBuilder` to load data from `BooksService`.
+- Display lists with search capability.
+
+## Verification Plan
+### Manual Verification
+- Open "Libros" tab.
+- Verify all 3 tabs (NANDA, NOC, NIC) load data.
+- Test search functionality for each book.
+- Verify detail view (if applicable) or expansion of items.

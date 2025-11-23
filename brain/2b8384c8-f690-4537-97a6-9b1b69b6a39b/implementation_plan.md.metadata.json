@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Plan de implementación detallado para aplicación de enfermería en Flutter. Incluye estructura de 50+ archivos organizados en módulos: autenticación, navegación con tabs, 3 libros médicos con búsqueda, 6 calculadoras con historial, base de datos de fármacos clasificados, 11 escalas de valoración con cálculo automático, tema profesional azul cielo, sistema offline con SQLite. Documenta modelos de datos, servicios, pantallas, widgets y plan de verificación.",
+  "updatedAt": "2025-11-21T13:04:18.049003400Z"
+}

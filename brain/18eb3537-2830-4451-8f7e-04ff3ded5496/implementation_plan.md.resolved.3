@@ -1,0 +1,26 @@
+# Plan de Implementación - Donación PayPal
+
+Agregaremos un botón funcional para recibir donaciones a través de PayPal.
+
+## Enfoque Técnico
+Para mantener la compatibilidad con Expo Go y evitar configuraciones complejas de SDKs nativos (que a menudo requieren "eject"), usaremos el método de **Enlace Directo (Deep Linking)**.
+Esto abrirá la app de PayPal o el navegador web del usuario directamente en tu página de pago. Es seguro, fácil de usar y no requiere backend.
+
+## Cambios Propuestos
+
+### Interfaz de Usuario
+
+#### [MODIFICAR] [src/screens/HomeScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js)
+- Reemplazar el texto estático del footer con un botón interactivo "Donar con PayPal".
+- Usar el componente `Linking` de React Native para abrir la URL.
+
+### Configuración
+
+> [!IMPORTANT]
+> **Tu Enlace de PayPal**
+> Necesitarás tu enlace de **PayPal.me** (ej. `paypal.me/tuusuario`) o un enlace de botón de donación generado en la web de PayPal.
+> Usaré un marcador de posición `https://www.paypal.com/donate/?business=TU_ID_DE_PAYPAL` que deberás reemplazar.
+
+## Verificación
+1.  Tocar el botón "Donar".
+2.  Verificar que se abra el navegador o la app de PayPal.

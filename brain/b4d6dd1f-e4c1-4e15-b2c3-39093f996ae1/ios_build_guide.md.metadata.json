@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Guía paso a paso para configurar GitHub Actions para compilar la aplicación Flutter para iOS, incluyendo requisitos, configuración de certificados de Apple, secrets de GitHub, y opciones de instalación en iPhone.",
+  "updatedAt": "2025-11-23T04:45:11.606776Z"
+}

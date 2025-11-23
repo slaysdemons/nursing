@@ -1,0 +1,38 @@
+# Verificación de Historial, Autenticación y Donación
+
+He implementado la función de historial con un sistema de **Registro e Inicio de Sesión Local** y un botón de **Donación PayPal**.
+
+## Cambios Realizados
+
+- **Autenticación Local**: Sistema de usuarios y contraseñas guardado en el dispositivo.
+- **Multi-usuario**: Cada usuario tiene su propio historial privado.
+- **Donación**: Botón para apoyar el desarrollo vía PayPal.
+- **Pantallas**:
+    - [LoginScreen](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/LoginScreen.js#6-89): Permite registrarse o iniciar sesión.
+    - [HomeScreen](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js#15-190): Muestra el usuario actual, guarda conversiones y tiene botón de donación.
+    - [HistoryScreen](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HistoryScreen.js#5-76): Muestra solo el historial del usuario logueado.
+
+## Pasos para Verificar
+
+1.  **Ejecutar la App**:
+    ```bash
+    npx expo start
+    ```
+
+2.  **Prueba de Registro y Login**:
+    - Regístrate con un usuario nuevo o inicia sesión.
+    - Verifica que tu nombre aparezca en la pantalla principal.
+
+3.  **Prueba de Conversión y Historial**:
+    - Realiza una conversión (ej. Metros a Pies).
+    - Verifica que el resultado no tenga ceros innecesarios (ej. `1.5` en vez de `1.5000`).
+    - Ve al Historial y confirma que se guardó.
+
+4.  **Prueba de Donación**:
+    - En la pantalla principal, baja hasta el final.
+    - Toca el botón amarillo **"💖 Apóyanos con una donación en PayPal"**.
+    - Debería abrirse el navegador o la app de PayPal (con un enlace de ejemplo por ahora).
+
+> [!IMPORTANT]
+> **Configuración Final**
+> Recuerda cambiar el enlace de ejemplo en [src/screens/HomeScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js) por tu propio enlace de PayPal.me antes de publicar la app.

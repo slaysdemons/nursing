@@ -1,0 +1,12 @@
+[
+    {
+        "code": "0180",
+        "name": "Manejo de la energía",
+        "definition": "Regulación del uso de la energía para tratar o evitar la fatiga y optimizar las funciones",
+        "activities": [
+            "Determinar la percepción de la fatiga",
+            "Animar al paciente a elegir actividades",
+            "Establecer períodos de descanso"
+        ]
+    }
+]

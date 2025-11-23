@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Documentación completa de la aplicación de enfermería desarrollada en Flutter. Incluye estructura del proyecto con 25+ archivos, resumen de funcionalidades implementadas (autenticación, 3 libros médicos, 6 calculadoras, base de datos de fármacos, 11 escalas de valoración), instrucciones detalladas de instalación de Flutter SDK y configuración del proyecto, estado de completitud, próximos pasos de desarrollo, y archivos importantes a completar por el usuario.",
+  "updatedAt": "2025-11-21T13:50:46.431037900Z"
+}

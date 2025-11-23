@@ -1,0 +1,15 @@
+# Tarea: Integración de Libros (Opción B)
+
+- [ ] Crear modelos de datos para NANDA, NOC y NIC
+    - [ ] Crear `lib/models/nanda_model.dart`
+    - [ ] Crear `lib/models/noc_model.dart`
+    - [ ] Crear `lib/models/nic_model.dart`
+- [ ] Crear `BooksService` para cargar datos JSON
+    - [ ] Implementar `loadNanda()`, `loadNoc()`, `loadNic()`
+- [ ] Actualizar UI de [BooksScreen](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/books_screen.dart#5-177)
+    - [ ] Agregar pestañas para NANDA, NOC, NIC
+    - [ ] Implementar vista de lista para cada libro
+    - [ ] Agregar funcionalidad de búsqueda
+- [ ] Verificar integración
+    - [ ] Probar carga de datos
+    - [ ] Probar búsqueda

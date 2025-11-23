@@ -1,0 +1,41 @@
+[
+  {
+    "code": "00001",
+    "label": "Desequilibrio nutricional: inferior a las necesidades corporales",
+    "definition": "Ingesta insuficiente de nutrientes para satisfacer las necesidades metabólicas",
+    "defining_characteristics": [
+      "Pérdida de peso",
+      "Debilidad muscular",
+      "Palidez de conjuntivas"
+    ],
+    "related_factors": [
+      "Incapacidad para ingerir alimentos",
+      "Factores psicológicos"
+    ],
+    "risk_population": [
+      "Adultos mayores",
+      "Pacientes con cáncer"
+    ],
+    "associated_conditions": [
+      "Trastornos gastrointestinales",
+      "Depresión"
+    ]
+  },
+  {
+    "code": "00004",
+    "label": "Riesgo de infección",
+    "definition": "Susceptible a una invasión y multiplicación de organismos patógenos",
+    "defining_characteristics": [],
+    "related_factors": [
+      "Defensas primarias inadecuadas",
+      "Procedimientos invasivos"
+    ],
+    "risk_population": [
+      "Pacientes inmunocomprometidos"
+    ],
+    "associated_conditions": [
+      "Diabetes mellitus",
+      "Inmunosupresión"
+    ]
+  }
+]

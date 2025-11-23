@@ -1,0 +1,39 @@
+# Verificación de Historial y Autenticación Local
+
+He implementado la función de historial con un sistema de **Registro e Inicio de Sesión Local**. No se requiere configuración externa ni internet.
+
+## Cambios Realizados
+
+- **Autenticación Local**: Sistema de usuarios y contraseñas guardado en el dispositivo.
+- **Multi-usuario**: Cada usuario tiene su propio historial privado.
+- **Pantallas**:
+    - [LoginScreen](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/LoginScreen.js#6-89): Permite registrarse o iniciar sesión.
+    - [HomeScreen](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js#14-179): Muestra el usuario actual y guarda conversiones en su historial.
+    - [HistoryScreen](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HistoryScreen.js#5-76): Muestra solo el historial del usuario logueado.
+
+## Pasos para Verificar
+
+1.  **Ejecutar la App**:
+    ```bash
+    npx expo start
+    ```
+
+2.  **Prueba de Registro**:
+    - En la pantalla de inicio, selecciona "¿No tienes cuenta? Regístrate".
+    - Ingresa un usuario (ej. "Juan") y contraseña.
+    - Toca "Registrarse". Debería confirmar éxito.
+
+3.  **Prueba de Login y Uso**:
+    - Inicia sesión con "Juan".
+    - Realiza algunas conversiones.
+    - Ve al Historial y verifica que aparezcan.
+
+4.  **Prueba Multi-usuario**:
+    - Cierra la app (o reinicia) para volver al Login (o implementa un botón de logout si lo deseas, por ahora reiniciar sirve).
+    - Regístrate con otro usuario (ej. "Maria").
+    - Ve al Historial. **Debería estar vacío** (no ver las de Juan).
+    - Haz conversiones con Maria.
+
+5.  **Persistencia**:
+    - Vuelve a entrar como "Juan".
+    - Su historial antiguo debería seguir ahí.

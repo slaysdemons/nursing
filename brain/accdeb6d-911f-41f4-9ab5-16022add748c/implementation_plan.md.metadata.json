@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Plan detallado para implementar las 10 escalas faltantes (RASS, VAS, Borg, Apgar, FLACC, Denver, Capurro, Bishop, Perfil Biofísico, EPS) y mejorar el sistema de libros para funcionar offline con búsqueda. Incluye especificaciones técnicas de cada escala, opciones para visualización de PDFs offline, y priorización de tareas.",
+  "updatedAt": "2025-11-21T22:40:56.795847700Z",
+  "version": "2"
+}

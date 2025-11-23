@@ -1,0 +1,5 @@
+# Mobile Device Configuration and PDF Testing
+
+- [ ] Detect mobile device with Flutter <!-- id: 0 -->
+- [ ] Run application on mobile device <!-- id: 1 -->
+- [ ] Verify PDF viewer functionality on mobile <!-- id: 2 -->

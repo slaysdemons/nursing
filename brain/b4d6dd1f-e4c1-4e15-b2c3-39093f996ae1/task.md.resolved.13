@@ -1,0 +1,16 @@
+# Tareas Completadas
+
+- [x] Solucionar error al registrar usuarios (usando SharedPreferences)
+- [x] Solucionar visualización de fármacos, vacunas e insulina
+- [x] Agregar botón "Continuar sin cuenta" destacado
+- [x] Solucionar visualización de PDFs
+- [x] Optimizar rendimiento de PDFs (compresión de archivos)
+- [x] Arreglar buscador de PDFs
+- [ ] Generar imágenes individuales de Capurro (pendiente para mañana)
+
+## Resumen del día:
+- ✅ Registro de usuarios funcionando
+- ✅ Fármacos visualizándose correctamente
+- ✅ PDFs cargando y con buscador funcional
+- ✅ PDFs comprimidos para mejor rendimiento
+- 📅 Pendiente: Imágenes de Capurro (límite de generación alcanzado)

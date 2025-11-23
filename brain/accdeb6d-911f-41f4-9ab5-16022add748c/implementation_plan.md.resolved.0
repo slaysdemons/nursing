@@ -1,0 +1,46 @@
+# Implementation Plan - User Feedback Updates
+
+The user has requested several changes and reported a bug. This plan outlines the steps to address each item.
+
+## User Review Required
+> [!IMPORTANT]
+> **PDF Visibility**: I need to verify if the PDF files actually exist in the `assets/pdfs/` directory and if they are correctly registered in [pubspec.yaml](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/pubspec.yaml).
+> **Medication Grouping**: I will need to check the current medication data structure to see if a "group" field exists or needs to be added.
+
+## Proposed Changes
+
+### 1. Fix PDF Visibility
+- **Verify Assets**: Check `assets/pdfs/` content.
+- **Update [pubspec.yaml](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/pubspec.yaml)**: Ensure the directory is included.
+- **Update [BooksScreen](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/books_screen.dart#9-15)**: Ensure the buttons point to the correct filenames.
+- **Debug `PdfViewerScreen`**: Ensure the viewer is implemented correctly (using `syncfusion_flutter_pdfviewer` as seen in pubspec).
+
+### 2. Update Pregnancy Calculator (Fecha de Parto)
+- **Target File**: `lib/screens/calculators/pregnancy_calculator_screen.dart` (or create if missing).
+- **UI Changes**:
+    - Implement the design from the uploaded image.
+    - Inputs: Day, Month, Year fields for FUM (Fecha de Última Menstruación).
+    - Logic: Calculate FPP (Naegele's rule: +7 days, -3 months, +1 year) and Gestational Weeks.
+    - Display: Cards for FPP and Weeks.
+    - Action: "Guardar en Historial" button.
+
+### 3. Update Insensible Losses Calculator
+- **Target File**: `lib/screens/calculators/insensible_losses_screen.dart` (or similar).
+- **New Feature**: Add a "Horario" (Schedule/Time) input field.
+- **Logic**: Ensure the calculation takes the time duration into account if necessary, or just records it.
+
+### 4. Reorganize Medications
+- **Target File**: `lib/screens/drugs/drugs_screen.dart` (and data source).
+- **Logic**: Group the list by pharmacological category (e.g., Analgesics, Antibiotics, etc.).
+- **UI**: Use `StickyHeaders` or simple section headers in the list.
+
+## Verification Plan
+
+### Automated Tests
+- None specific for UI, but will verify build.
+
+### Manual Verification
+- **PDFs**: Click the PDF buttons in Books screen and verify they load.
+- **Pregnancy Calc**: Input a known date and check if the result matches the image style and correct calculation.
+- **Insensible Losses**: Check if the "Horario" field appears and works.
+- **Medications**: Verify the list is grouped by category.

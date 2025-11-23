@@ -1,0 +1,34 @@
+# Plan de Implementación - Autenticación Local y Historial
+
+Para evitar la configuración de claves de Google/Firebase, implementaremos un sistema de **Registro e Inicio de Sesión Local**. Los usuarios y sus contraseñas se guardarán en el dispositivo (AsyncStorage), permitiendo que múltiples personas usen la app en el mismo teléfono con historiales separados.
+
+## Cambios Propuestos
+
+### Autenticación (Local)
+
+#### [MODIFICAR] [src/screens/LoginScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/LoginScreen.js)
+- Eliminar Google Sign-In.
+- Agregar campos de texto: **Usuario** y **Contraseña**.
+- Agregar botones: **Iniciar Sesión** y **Registrarse**.
+- Lógica:
+    - **Registrarse**: Verifica si el usuario ya existe. Si no, lo guarda en `AsyncStorage`.
+    - **Iniciar Sesión**: Verifica que usuario y contraseña coincidan con lo guardado.
+
+### Gestión de Datos (Multi-usuario)
+
+#### [MODIFICAR] [src/utils/storage.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/utils/storage.js)
+- Actualizar [saveConversion](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/utils/storage.js#5-16) y [getHistory](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/utils/storage.js#17-27) para aceptar un `username`.
+- Las claves de almacenamiento cambiarán de `@conversion_history` a `@history_${username}` para que cada usuario vea solo SU historial.
+- Agregar funciones para gestionar usuarios: `registerUser`, `loginUser`.
+
+### Interfaz
+
+#### [MODIFICAR] [src/screens/HomeScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js)
+- Pasar el `username` a las funciones de almacenamiento para guardar/leer el historial correcto.
+
+## Verificación
+1.  **Registro**: Crear un usuario "Juan".
+2.  **Historial Juan**: Hacer conversiones.
+3.  **Logout/Login**: Salir y entrar como "Maria".
+4.  **Historial Maria**: Verificar que el historial esté vacío (o sea diferente al de Juan).
+5.  **Persistencia**: Reiniciar app y entrar como "Juan" para ver sus datos antiguos.

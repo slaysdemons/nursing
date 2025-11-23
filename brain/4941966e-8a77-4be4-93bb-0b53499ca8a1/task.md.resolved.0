@@ -1,0 +1,15 @@
+# Task: Book Integration (Option B)
+
+- [ ] Create data models for NANDA, NOC, and NIC
+    - [ ] Create `lib/models/nanda_model.dart`
+    - [ ] Create `lib/models/noc_model.dart`
+    - [ ] Create `lib/models/nic_model.dart`
+- [ ] Create `BooksService` to load JSON data
+    - [ ] Implement `loadNanda()`, `loadNoc()`, `loadNic()`
+- [ ] Update `BooksScreen` UI
+    - [ ] Add tabs for NANDA, NOC, NIC
+    - [ ] Implement list view for each book
+    - [ ] Add search functionality
+- [ ] Verify integration
+    - [ ] Test loading data
+    - [ ] Test search

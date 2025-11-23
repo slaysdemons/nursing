@@ -1,0 +1,15 @@
+[
+    {
+        "code": "0300",
+        "name": "Autocuidado: actividades de la vida diaria (AVD)",
+        "definition": "Acciones personales para realizar las tareas físicas y actividades del cuidado personal más básicas",
+        "indicators": [
+            "Come",
+            "Se viste",
+            "Uso del inodoro",
+            "Higiene",
+            "Deambulación"
+        ],
+        "scale": "Gravemente comprometido (1) a No comprometido (5)"
+    }
+]

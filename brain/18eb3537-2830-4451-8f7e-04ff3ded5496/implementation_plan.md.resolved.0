@@ -1,0 +1,65 @@
+# Implementation Plan - History & Google Auth
+
+We will add a History feature that requires Google Authentication to access. The history data will be stored locally on the device.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Firebase & Google Cloud Configuration**
+> You need to provide your own Firebase configuration in [src/config/firebase.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/config/firebase.js).
+> For Google Sign-In to work, you must set up a Google Cloud project and get the **Client IDs** (Web, iOS, Android) and add them to the `Google.useAuthRequest` config in `LoginScreen.js`.
+
+## Proposed Changes
+
+### Dependencies
+- Install `@react-native-async-storage/async-storage` for local database.
+- Install `expo-auth-session`, `expo-crypto`, `expo-web-browser` for Google Auth.
+
+### Navigation Refactor
+We need to split the current single-file [App.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/App.js) into a navigation stack.
+
+#### [MODIFY] [App.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/App.js)
+- Set up `NavigationContainer` and `Stack.Navigator`.
+- Define routes: `Login`, `Home`, `History`.
+
+### Screens
+
+#### [NEW] [src/screens/HomeScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js)
+- Move the existing calculator logic here.
+- Add a "History" button in the header or top bar (visible only if logged in, or prompts login).
+- Save conversions to `AsyncStorage` if user is logged in.
+
+#### [NEW] [src/screens/LoginScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/LoginScreen.js)
+- Implement "Sign in with Google" button using `expo-auth-session`.
+- Handle authentication state.
+
+#### [NEW] [src/screens/HistoryScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HistoryScreen.js)
+- Fetch conversion history from `AsyncStorage`.
+- Display list of past conversions.
+- Option to clear history.
+
+### Logic
+
+#### [NEW] [src/utils/storage.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/utils/storage.js)
+- Helper functions for `AsyncStorage`: `saveConversion`, `getHistory`, `clearHistory`.
+
+## Verification Plan
+
+### Automated Tests
+- None (Manual verification required for UI/Auth).
+
+### Manual Verification
+1.  **Login Flow**:
+    - Open App -> Go to Login.
+    - Click "Sign in with Google".
+    - Verify successful login redirects to Home.
+2.  **History Saving**:
+    - Log in.
+    - Perform a conversion.
+    - Check if it saves (no error).
+3.  **History Viewing**:
+    - Navigate to History screen.
+    - Verify the recent conversion appears.
+4.  **Local DB Check**:
+    - Restart app.
+    - Verify history persists.

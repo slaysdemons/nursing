@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Plan to swap PAM inputs, remove Insensible Loss schedule, and generate new images for Insulin and Capurro.",
+  "updatedAt": "2025-11-22T03:46:53.727784900Z",
+  "version": "1"
+}

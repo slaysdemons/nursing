@@ -1,0 +1,38 @@
+# Implementation Plan - Redesign & Data Population
+
+The user wants to redesign the Books screen to use a card-based menu, populate the app with a comprehensive list of medications and vaccines, and refine the Pregnancy Calculator UI.
+
+## User Review Required
+> [!NOTE]
+> **PDF vs JSON**: The user mentioned PDFs aren't working. The new design shows a menu of books. I will make these cards open the **JSON-based** content lists (which are working) to ensure functionality, while keeping the PDF option available if needed or requested later.
+
+## Proposed Changes
+
+### 1. Redesign Books Screen
+- **Target File**: [lib/screens/books/books_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/books_screen.dart)
+- **UI Changes**:
+    - Remove `TabBar` and `TabBarView`.
+    - Implement a `ListView` with 3 large [Card](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/calculators/other_calculators.dart#557-587) widgets (NANDA, NOC, NIC) matching the provided image.
+    - **Navigation**: Tapping a card will navigate to a new detail screen (e.g., `BookDetailScreen`) that displays the list of diagnoses/outcomes/interventions (using the existing JSON logic).
+    - **Search**: Keep the search bar at the top as shown in the image.
+
+### 2. Populate Medications & Vaccines
+- **Target File**: `lib/database/database_helper.dart`
+- **New File**: `lib/data/medical_data.dart` (to store the large lists).
+- **Action**:
+    - Create a comprehensive list of medications (categorized) and vaccines in `medical_data.dart`.
+    - Update `DatabaseHelper.onCreate` to insert this data.
+
+### 3. Refine Pregnancy Calculator
+- **Target File**: [lib/screens/calculators/other_calculators.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/calculators/other_calculators.dart)
+- **UI Changes**:
+    - Remove pre-filled current date.
+    - Set `hintText` to "DD", "MM", "AAAA" as shown in the image.
+    - Ensure input fields are centered and styled exactly as requested.
+
+## Verification Plan
+
+### Manual Verification
+- **Books Screen**: Verify the new Card layout matches the image. Click each card to ensure it opens the correct content list.
+- **Medications**: Reinstall the app (to reset DB) or clear data, then check "Fármacos" tab to see the populated list.
+- **Pregnancy Calc**: Check that fields are empty with correct hints.

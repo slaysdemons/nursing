@@ -1,0 +1,22 @@
+# Lista de Tareas
+
+- [x] Planificación
+    - [x] Explorar estructura del proyecto <!-- id: 0 -->
+    - [x] Crear plan de implementación <!-- id: 1 -->
+- [x] Autenticación (Local - Sin Configuración)
+    - [x] Crear funciones de gestión de usuarios en storage.js <!-- id: 2 -->
+    - [x] Modificar LoginScreen para Email/Password local <!-- id: 3 -->
+    - [x] Adaptar historial para soportar múltiples usuarios <!-- id: 4 -->
+- [x] Función de Historial
+    - [x] Configurar Base de Datos Local (AsyncStorage separado) <!-- id: 5 -->
+    - [x] Crear Pantalla de Historial <!-- id: 6 -->
+    - [x] Guardar conversiones en BD Local <!-- id: 7 -->
+    - [x] Obtener y mostrar Historial <!-- id: 8 -->
+- [ ] Verificación
+    - [ ] Verificar flujo de Autenticación <!-- id: 9 -->
+    - [ ] Verificar guardado y lectura de Historial <!-- id: 10 -->
+- [x] Correcciones
+    - [x] Corregir formato de ceros en resultados <!-- id: 11 -->
+- [ ] Función de Donación
+    - [ ] Implementar botón de PayPal en HomeScreen <!-- id: 12 -->
+    - [ ] Configurar enlace de donación <!-- id: 13 -->

@@ -1,0 +1,41 @@
+# Verificación de Historial y Autenticación
+
+He implementado la función de historial con autenticación de Google y base de datos local.
+
+## Cambios Realizados
+
+- **Navegación**: Se reestructuró la app para tener múltiples pantallas ([Login](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/LoginScreen.js#9-71), [Home](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js#14-179), [History](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/utils/storage.js#17-27)).
+- **LoginScreen**: Nueva pantalla de inicio de sesión con Google.
+- **HistoryScreen**: Nueva pantalla para ver el historial de conversiones.
+- **HomeScreen**: La calculadora ahora guarda las conversiones si el usuario está logueado.
+- **Almacenamiento Local**: Se usa `AsyncStorage` para persistir el historial en el dispositivo.
+
+## Pasos para Verificar
+
+1.  **Configuración Requerida**:
+    > [!IMPORTANT]
+    > Antes de ejecutar, abre [src/screens/LoginScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/LoginScreen.js) y reemplaza los `CLIENT_ID` con tus propias credenciales de Google Cloud Console.
+    > ```javascript
+    > const [request, response, promptAsync] = Google.useAuthRequest({
+    >   androidClientId: "TU_ANDROID_CLIENT_ID...",
+    >   iosClientId: "TU_IOS_CLIENT_ID...",
+    >   webClientId: "TU_WEB_CLIENT_ID...",
+    > });
+    > ```
+
+2.  **Ejecutar la App**:
+    ```bash
+    npx expo start
+    ```
+
+3.  **Prueba de Flujo**:
+    - **Login**: Intenta iniciar sesión con Google. Deberías ser redirigido a la calculadora.
+    - **Conversión**: Realiza una conversión (ej. Metros a Centímetros).
+    - **Historial**: Toca el botón "Historial" en la esquina superior derecha.
+    - **Verificación**: Deberías ver tu conversión listada allí.
+    - **Persistencia**: Cierra la app y vuelve a abrirla. El historial debería mantenerse.
+
+4.  **Prueba sin Login**:
+    - En la pantalla de Login, elige "Continuar sin cuenta".
+    - Realiza una conversión.
+    - Verifica que NO se guarde en el historial (o que no tengas acceso al botón de historial).

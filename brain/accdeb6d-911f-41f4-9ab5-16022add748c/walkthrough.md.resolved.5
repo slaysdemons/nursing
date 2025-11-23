@@ -1,0 +1,20 @@
+### 1. Corrección en Pantalla de Libros
+- **Navegación Directa:** Se eliminó el buscador y la vista intermedia. Ahora, al tocar una tarjeta (NANDA, NOC, NIC), se abre directamente el visor de PDF.
+- **Rutas de PDF:** Se actualizaron las rutas para usar los archivos existentes ([nic_2025.pdf](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/assets/pdfs/nic_2025.pdf), [noc_2025.pdf](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/assets/pdfs/noc_2025.pdf)) y [sample.pdf](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/assets/pdfs/sample.pdf) para NANDA (temporalmente).
+
+### 2. Corrección en Pantalla de Fármacos
+- **Visibilidad de Pestañas:** Se forzó el color de las etiquetas de las pestañas (Medicamentos, Vacunas, Insulina) a blanco para evitar que desaparezcan o se confundan con el fondo al seleccionarlas.
+- **Presentación:** Se mantiene la visualización del campo de presentación.
+
+### 3. Datos de Insulina
+- **Agregados:** Se añadieron 10 tipos de insulina comunes (Regular, NPH, Lispro, Aspart, Glulisina, Glargina, Detemir, Degludec, y mezclas 70/30 y 50/50).
+- **Información:** Cada insulina incluye tipo, inicio de acción, pico, duración y vía de administración.
+- **Disponibilidad:** Los datos están disponibles tanto en la versión web como en la versión móvil.
+
+### 4. Corrección de Visualización de PDFs (Web)
+- **Nota:** En la versión Web, es posible que los PDFs grandes tarden en cargar o se vean grises inicialmente. Asegúrese de que los archivos estén correctamente cargados en la carpeta `assets/pdfs/`.
+
+### Verificación
+- **Libros:** Tocar "NOC" debe abrir el PDF inmediatamente.
+- **Fármacos:** Las pestañas deben ser legibles tanto seleccionadas como no seleccionadas.
+- **Nota:** Si el PDF de NANDA no abre, es porque se está usando un archivo de muestra ([sample.pdf](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/assets/pdfs/sample.pdf)) si el original no existe.

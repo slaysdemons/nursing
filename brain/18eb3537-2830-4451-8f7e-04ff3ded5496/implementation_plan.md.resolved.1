@@ -1,0 +1,60 @@
+# Plan de Implementación - Historial y Autenticación Google
+
+Implementaremos una función de Historial que requiere Autenticación de Google para acceder. Los datos del historial se almacenarán localmente en el dispositivo (persistencia de datos), pero la lógica estará separada del código principal.
+
+## Revisión del Usuario Requerida
+
+> [!IMPORTANT]
+> **Configuración de Google Cloud**
+> Para que el inicio de sesión con Google funcione, necesitarás configurar un proyecto en Google Cloud y obtener los **Client IDs** (Web, iOS, Android) y agregarlos a la configuración en `LoginScreen.js`.
+
+## Cambios Propuestos
+
+### Dependencias
+- Instalar `@react-native-async-storage/async-storage` para la base de datos local.
+- Instalar `expo-auth-session`, `expo-crypto`, `expo-web-browser` para la autenticación de Google.
+
+### Refactorización de Navegación
+Necesitamos dividir el archivo [App.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/App.js) actual en una pila de navegación (Navigation Stack).
+
+#### [MODIFICAR] [App.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/App.js)
+- Configurar `NavigationContainer` y `Stack.Navigator`.
+- Definir rutas: `Login`, `Home` (Calculadora), `History`.
+
+### Pantallas
+
+#### [NUEVO] [src/screens/HomeScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HomeScreen.js)
+- Mover la lógica existente de la calculadora aquí.
+- Agregar un botón "Historial" en la barra superior (visible solo si hay sesión iniciada).
+- Guardar conversiones en `AsyncStorage` si el usuario está logueado.
+
+#### [NUEVO] [src/screens/LoginScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/LoginScreen.js)
+- Implementar botón "Iniciar sesión con Google" usando `expo-auth-session`.
+- Manejar el estado de autenticación.
+
+#### [NUEVO] [src/screens/HistoryScreen.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/screens/HistoryScreen.js)
+- Obtener historial de conversiones desde la base de datos local (`AsyncStorage`).
+- Mostrar lista de conversiones pasadas.
+- Opción para borrar historial.
+
+### Lógica y Datos
+
+#### [NUEVO] [src/utils/storage.js](file:///c:/Users/chayg/Proyecto1.0/CalculadoraConversiones/src/utils/storage.js)
+- Funciones auxiliares para manejar la base de datos local: `saveConversion`, `getHistory`, `clearHistory`.
+- Esto asegura que la lógica de datos no esté mezclada en el "mismo código" de la interfaz.
+
+## Plan de Verificación
+
+### Verificación Manual
+1.  **Flujo de Login**:
+    - Abrir App -> Ir a Login.
+    - Clic en "Iniciar sesión con Google".
+    - Verificar redirección a Home.
+2.  **Guardado de Historial**:
+    - Realizar una conversión.
+    - Verificar que no haya errores.
+3.  **Visualización de Historial**:
+    - Ir a pantalla de Historial.
+    - Verificar que aparezca la conversión reciente.
+4.  **Persistencia**:
+    - Reiniciar la app y verificar que el historial siga ahí.

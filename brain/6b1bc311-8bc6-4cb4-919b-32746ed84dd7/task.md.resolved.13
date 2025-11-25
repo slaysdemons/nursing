@@ -1,0 +1,5 @@
+# Task: Fix NIC Book Loading and Performance
+
+- [x] Verify PDF Assets <!-- id: 0 -->
+- [x] Update [pdf_config.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/config/pdf_config.dart) to treat NIC as single file <!-- id: 1 -->
+- [x] Verify Changes <!-- id: 2 -->

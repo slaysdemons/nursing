@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Documentación de optimizaciones de rendimiento aplicadas al visor de PDFs para resolver problemas de scroll lento y trabado.",
+  "updatedAt": "2025-11-25T04:21:03.993500600Z",
+  "version": "4"
+}

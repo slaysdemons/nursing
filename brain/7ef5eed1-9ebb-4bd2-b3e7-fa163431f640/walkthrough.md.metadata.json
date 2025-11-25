@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Documentación de las mejoras implementadas en el visor de PDF: eliminación de divisiones entre páginas, optimización del scroll para mayor fluidez, y creación de un visor multi-PDF que carga las 6 partes del NIC como un documento continuo sin divisiones visibles.",
+  "updatedAt": "2025-11-24T16:29:33.523579500Z"
+}

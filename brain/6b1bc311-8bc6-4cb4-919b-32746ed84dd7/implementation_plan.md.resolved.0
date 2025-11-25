@@ -1,0 +1,37 @@
+# Implementation Plan - PDF Cache & Optimization
+
+The user wants to increase the PDF cache size and optimize the code. Since the current [PdfCacheService](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/services/pdf_cache_service.dart#9-267) does not have an explicit file limit (it caches everything), and the `SfPdfViewer` relies on the Flutter image cache for rendering pages, I will focus on increasing the global image cache size and optimizing the viewer configuration.
+
+## User Review Required
+
+> [!NOTE]
+> There is no specific "PDF Cache Size" setting in the current code. The app caches all downloaded PDFs until disk space runs out.
+> I will increase the **Global Image Cache** size (used by Flutter to render PDF pages) to improve scrolling performance and reduce re-rendering.
+
+## Proposed Changes
+
+### Global Configuration
+
+#### [MODIFY] [main.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/main.dart)
+- Increase `PaintingBinding.instance.imageCache.maximumSizeBytes` to 500MB (default is usually 100MB).
+- Increase `PaintingBinding.instance.imageCache.maximumSize` (number of entries) if needed.
+
+### PDF Service Optimization
+
+#### [MODIFY] [pdf_cache_service.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/services/pdf_cache_service.dart)
+- Add a check to verify file integrity (size) before assuming it's cached.
+- Ensure efficient file writing.
+
+### PDF Viewer Optimization
+
+#### [MODIFY] [pdf_viewer_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/pdf_viewer_screen.dart)
+- Verify `SfPdfViewer` settings for optimal performance.
+- Ensure `enableTextSelection` is false if not needed (it consumes memory).
+
+## Verification Plan
+
+### Manual Verification
+1.  **Launch App**: Run the app on an emulator or device.
+2.  **Open PDF**: Open a large PDF (e.g., NIC, 27MB).
+3.  **Scroll**: Scroll rapidly through the PDF. Verify that pages stay rendered longer and don't flicker as much (due to larger cache).
+4.  **Check Logs**: Verify no memory warnings or crashes.

@@ -1,0 +1,38 @@
+# Walkthrough - PDF Cache Optimization
+
+I have optimized the PDF handling to improve performance and stability.
+
+## Changes
+
+### 1. Increased Global Image Cache
+**File:** [lib/main.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/main.dart)
+- Increased `maximumSizeBytes` to **500 MB** (from default ~100 MB).
+- Increased `maximumSize` to **5000 images** (from default 1000).
+- **Benefit:** This allows Flutter to keep more rendered PDF pages in memory, significantly reducing flickering and re-rendering when scrolling back and forth.
+
+### 2. PDF Cache Service Improvements
+**File:** [lib/services/pdf_cache_service.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/services/pdf_cache_service.dart)
+- **Integrity Check:** Added a check to verify that cached files are valid (size > 1KB). If a file is corrupted (0 bytes), it is automatically deleted and re-downloaded.
+- **Safe Writing:** Enabled `flush: true` when saving PDFs to ensure data is physically written to disk before proceeding.
+
+### 3. PDF Viewer Optimization
+**File:** [lib/screens/books/pdf_viewer_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/pdf_viewer_screen.dart)
+- **Performance Settings:**
+    - `enableTextSelection: false`: Reduces memory usage (unless text selection is strictly needed).
+    - `enableHyperlinkNavigation: false`: Disables link processing for smoother scrolling.
+    - `pageSpacing: 4`: Added a small gap between pages for better visual separation without compromising "continuous" feel.
+
+## Verification Steps
+
+### Manual Verification
+1.  **Rebuild the App:** Run `flutter run` to apply the changes.
+2.  **Open a Large PDF:** Go to "Libros" and open "NIC" (or any large PDF).
+3.  **Scroll Test:**
+    - Scroll down quickly for 10-20 pages.
+    - Scroll back up quickly.
+    - **Expected Result:** Pages should remain visible and not show white/loading placeholders as often as before.
+4.  **Cache Integrity:**
+    - If you had any "corrupted" downloads, the app will now detect them and allow you to re-download.
+
+## Next Steps
+- If performance is still an issue on very low-end devices, we can consider reducing the PDF resolution or splitting large files further.

@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Plan to allow opening PDFs with the device's native viewer using `open_filex`.",
+  "updatedAt": "2025-11-25T18:32:26.411122100Z",
+  "version": "3"
+}

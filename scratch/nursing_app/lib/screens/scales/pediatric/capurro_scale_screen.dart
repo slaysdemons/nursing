@@ -128,12 +128,12 @@ class _CapurroScaleScreenState extends State<CapurroScaleScreen> {
                 borderRadius: BorderRadius.circular(8),
                 child: Image.asset(
                   imagePath,
-                  height: 150,
+                  height: 300,
                   width: double.infinity,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      height: 150,
+                      height: 300,
                       color: Colors.grey[200],
                       child: const Center(
                         child: Column(

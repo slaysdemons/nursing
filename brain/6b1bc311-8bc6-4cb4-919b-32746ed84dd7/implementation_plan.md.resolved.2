@@ -1,0 +1,18 @@
+# Implementation Plan - Fix NIC Book Loading
+
+The user confirmed the NIC book is "complete" (single file). I verified [assets/pdfs/NIC.pdf](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/assets/pdfs/NIC.pdf) exists (27MB) and there are no split files. The current configuration incorrectly treats it as a multi-part book, which likely causes the performance issues and "incorrect call".
+
+## Proposed Changes
+
+### Configuration
+
+#### [MODIFY] [pdf_config.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/config/pdf_config.dart)
+- Remove `isMultiPart: true` and the `parts` list from the NIC book entry.
+- Ensure `assetPath` points to [assets/pdfs/NIC.pdf](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/assets/pdfs/NIC.pdf).
+
+## Verification Plan
+
+### Manual Verification
+1.  **Rebuild**: Run `flutter run` (hot restart might be enough, but full restart is safer for config changes).
+2.  **Open NIC**: Open the NIC book. It should now open in the single-file viewer ([PdfViewerScreen](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/pdf_viewer_screen.dart#7-24)) instead of the multi-part viewer.
+3.  **Check Performance**: Verify if scrolling is smoother.

@@ -1,0 +1,38 @@
+# Guía - Optimización de Caché de PDF
+
+He optimizado el manejo de PDFs para mejorar el rendimiento y la estabilidad.
+
+## Cambios Realizados
+
+### 1. Aumento de la Caché Global de Imágenes
+**Archivo:** [lib/main.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/main.dart)
+- Se aumentó `maximumSizeBytes` a **1024 MB (1 GB)** (anteriormente 500 MB).
+- Se aumentó `maximumSize` a **10,000 imágenes**.
+- **Beneficio:** Rendimiento máximo para PDFs grandes, permitiendo mantener cientos de páginas en memoria para un desplazamiento "súper fluido".
+
+### 2. Mejoras en el Servicio de Caché de PDF
+**Archivo:** [lib/services/pdf_cache_service.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/services/pdf_cache_service.dart)
+- **Verificación de Integridad:** Se añadió una comprobación para verificar que los archivos en caché sean válidos (tamaño > 1KB). Si un archivo está corrupto (0 bytes), se elimina automáticamente para volver a descargarse.
+- **Escritura Segura:** Se habilitó `flush: true` al guardar PDFs para asegurar que los datos se escriban físicamente en el disco antes de continuar.
+
+### 3. Optimización del Visor de PDF
+**Archivo:** [lib/screens/books/pdf_viewer_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/pdf_viewer_screen.dart)
+- **Configuración de Rendimiento:**
+    - `enableTextSelection: false`: Reduce el uso de memoria (a menos que la selección de texto sea estrictamente necesaria).
+    - `enableHyperlinkNavigation: false`: Deshabilita el procesamiento de enlaces para un desplazamiento más fluido.
+    - `pageSpacing: 4`: Se añadió un pequeño espacio entre páginas para una mejor separación visual sin comprometer la sensación de "continuidad".
+
+## Pasos de Verificación
+
+### Verificación Manual
+1.  **Reconstruir la App:** Ejecuta `flutter run` para aplicar los cambios.
+2.  **Abrir un PDF Grande:** Ve a "Libros" y abre "NIC" (o cualquier PDF grande).
+3.  **Prueba de Desplazamiento:**
+    - Desplázate hacia abajo rápidamente por 10-20 páginas.
+    - Desplázate hacia arriba rápidamente.
+    - **Resultado Esperado:** Las páginas deberían permanecer visibles y no mostrar marcadores de carga (blancos) tan a menudo como antes.
+4.  **Integridad de Caché:**
+    - Si tenías descargas "corruptas", la app ahora las detectará y te permitirá volver a descargarlas.
+
+## Próximos Pasos
+- Si el rendimiento sigue siendo un problema en dispositivos de gama muy baja, podemos considerar reducir la resolución del PDF o dividir los archivos grandes aún más.

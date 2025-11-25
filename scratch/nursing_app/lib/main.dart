@@ -9,6 +9,12 @@ import 'database/database_helper.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // OPTIMIZACIÓN: Caché de imágenes reducida ya que los PDFs se abren externamente
+  // 100 MB de caché (suficiente para vista previa)
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 100 * 1024 * 1024;
+  // Número razonable de imágenes en caché
+  PaintingBinding.instance.imageCache.maximumSize = 1000;
+
   // Inicializar base de datos para datos médicos (NO para autenticación)
   try {
     final db = DatabaseHelper.instance;

@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+import 'dart:io';
 import '../../theme/app_theme.dart';
 
 class PdfViewerScreen extends StatefulWidget {
   final String title;
-  final String assetPath;
+  final String? assetPath;
+  final String? filePath;
 
   const PdfViewerScreen({
     Key? key,
     required this.title,
-    required this.assetPath,
-  }) : super(key: key);
+    this.assetPath,
+    this.filePath,
+  })  : assert(assetPath != null || filePath != null,
+            'Either assetPath or filePath must be provided'),
+        super(key: key);
 
   @override
   State<PdfViewerScreen> createState() => _PdfViewerScreenState();
@@ -114,19 +119,63 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
   }
 
   Widget _buildPdfViewer() {
+    // Si hay filePath (archivo local), usarlo; sino usar assetPath
+    if (widget.filePath != null) {
+      return SfPdfViewer.file(
+        File(widget.filePath!),
+        controller: _pdfController,
+        // OPTIMIZACIONES DE RENDIMIENTO - Modo continuo fluido
+        pageLayoutMode: PdfPageLayoutMode.continuous,
+        scrollDirection: PdfScrollDirection.vertical,
+        enableDoubleTapZooming: true,
+        enableTextSelection: false, // Deshabilitado para mejor rendimiento
+        canShowScrollHead: false,
+        canShowScrollStatus: false,
+        canShowPaginationDialog: false,
+        pageSpacing: 4, // Pequeño espacio para distinguir páginas
+        enableHyperlinkNavigation:
+            false, // Deshabilitado para mejor rendimiento
+        initialZoomLevel: 1.0,
+        onDocumentLoaded: (details) {
+          if (mounted) {
+            setState(() {
+              _totalPages = details.document.pages.count;
+              _currentPage = 1;
+            });
+          }
+        },
+        onDocumentLoadFailed: (details) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error: ${details.description}'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
+        },
+        onPageChanged: (details) {
+          if (mounted) {
+            setState(() => _currentPage = details.newPageNumber);
+          }
+        },
+      );
+    }
+
     return SfPdfViewer.asset(
-      widget.assetPath,
+      widget.assetPath!,
       controller: _pdfController,
-      // Modo continuo vertical optimizado
+      // OPTIMIZACIONES DE RENDIMIENTO - Modo continuo fluido
       pageLayoutMode: PdfPageLayoutMode.continuous,
       scrollDirection: PdfScrollDirection.vertical,
       enableDoubleTapZooming: true,
-      enableTextSelection: true,
-      // Optimizaciones de rendimiento
+      enableTextSelection: false, // Deshabilitado para mejor rendimiento
       canShowScrollHead: false,
       canShowScrollStatus: false,
       canShowPaginationDialog: false,
-      pageSpacing: 4,
+      pageSpacing: 4, // Pequeño espacio para distinguir páginas
+      enableHyperlinkNavigation: false, // Deshabilitado para mejor rendimiento
+      initialZoomLevel: 1.0,
       onDocumentLoaded: (details) {
         if (mounted) {
           setState(() {

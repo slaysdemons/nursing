@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Implementation plan for headless global search and performance optimization. Includes creating a PdfSearchService, updating MultiPdfViewerScreen, and re-enabling text selection.",
+  "updatedAt": "2025-11-24T17:09:46.036365700Z"
+}

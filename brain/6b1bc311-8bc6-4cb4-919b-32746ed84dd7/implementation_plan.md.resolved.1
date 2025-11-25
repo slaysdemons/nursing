@@ -1,0 +1,23 @@
+# Implementation Plan - Maximize PDF Performance
+
+The user requested "super fluid" performance and more cache.
+
+## Proposed Changes
+
+### Global Configuration
+
+#### [MODIFY] [main.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/main.dart)
+- Increase `PaintingBinding.instance.imageCache.maximumSizeBytes` to **1024 MB (1 GB)**.
+- Increase `PaintingBinding.instance.imageCache.maximumSize` to **10,000 images**.
+
+### PDF Viewer Optimization
+
+#### [MODIFY] [pdf_viewer_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/books/pdf_viewer_screen.dart)
+- Add `scrollPhysics: const BouncingScrollPhysics()` for a smoother, more native feel on iOS/Android.
+- Ensure `pageLayoutMode` is `continuous`.
+
+## Verification Plan
+
+### Manual Verification
+1.  **Rebuild**: Run `flutter run`.
+2.  **Test**: Open a large PDF and scroll rapidly.

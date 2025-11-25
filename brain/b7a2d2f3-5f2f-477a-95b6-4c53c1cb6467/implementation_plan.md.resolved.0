@@ -1,0 +1,28 @@
+# Complete Capurro Scale Images
+
+The goal is to generate and integrate images for each parameter of the Capurro scale in the nursing application.
+
+## User Review Required
+- None at this stage.
+
+## Proposed Changes
+
+### Assets
+- Generate images for the 5 somatic signs of the Capurro scale:
+    1.  **Forma de la oreja (Pabellón):** 4 levels (Aplanada, Borde sup. incurvado, Todo el borde sup. incurvado, Pabellón totalmente incurvado).
+    2.  **Tamaño de la glándula mamaria:** 4 levels (No palpable, Palpable <5mm, Palpable 5-10mm, Palpable >10mm).
+    3.  **Formación del pezón:** 4 levels (Apenas visible, Diámetro <7.5mm, Diámetro >7.5mm, Diámetro >7.5mm punteado).
+    4.  **Textura de la piel:** 4 levels (Muy fina/gelatinosa, Fina/lisa, Más gruesa/descamación, Gruesa/grietas profundas).
+    5.  **Pliegues plantares:** 4 levels (Sin pliegues, Marcas mal definidas, Marcas bien definidas, Surcos en mitad anterior, Surcos en más de la mitad anterior).
+
+    *Note: I will generate a single composite image or individual images for each sign depending on how the UI is structured. Based on the request "cada escala de capurro con sus respectivas imagenes arriba de la escala", it seems like one image per sign (showing the variations) or individual images for each option might be best. I will check the code to see how it's set up.*
+
+### Code
+#### [MODIFY] [capurro_scale_screen.dart](file:///c:/Users/chayg/.gemini/antigravity/scratch/nursing_app/lib/screens/scales/pediatric/capurro_scale_screen.dart)
+- Update the UI to include the generated images above each corresponding section of the scale.
+
+## Verification Plan
+### Manual Verification
+- Run the app.
+- Navigate to the Capurro scale screen.
+- Verify that the correct images appear above each section (Ear, Gland, Nipple, Skin, Creases).
